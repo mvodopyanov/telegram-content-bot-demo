@@ -6,19 +6,19 @@ from decimal import Decimal
 from bot import load_env, single_instance
 ROOT=Path(__file__).resolve().parent
 DAY=re.compile(r'\b(?:понедельник\w*|вторник\w*|четверг\w*|пятниц\w*|суббот\w*|воскресень\w*)\b|\b(?:в|во|к|до|после|по|на|со|от)\s+(?:(?:этой|следующей|ближайшей|каждой|прошлой|эту|следующую|ближайшую|каждую)\s+)?сред(?:а|у|ы|е|ам|ах)\b|\bсреда\s*[:—–-]|(?:^|["\n])среда(?:$|["\n])|\b\d{4}-\d{2}-\d{2}\b',re.I)
-SYSTEM='''Ты составляешь практические семейные рецепты на русском. Используй профиль как требования, а историю как защиту от повторов. Не назначай дни недели и даты готовки/еды. Три основных блюда В СУММЕ примерно на три дня: 12 взрослых и 6 небольших детских основных порций (два взрослых и ребёнок, обед и ужин). Каждое основное блюдо: 4 взрослых + 2 детских порции. Не каждое блюдо на 3 дня всей семье! Дай ещё по одной новой идее завтрака владельцу и ребёнку, каждый рецепт на 1 порцию; завтраки не входят в запас основных блюд. Не копируй надоевшие блюда. Без дорогих редких продуктов. Все гарниры и соусы входят в рецепт и список ингредиентов. Детям не назначай похудение, не обещай лечебный эффект или точную калорийность. У ребёнка аппетит меняется, порции ориентировочные, не заставлять доедать. Взрослому нужны умеренные порции, овощи, полноценный белок.
+SYSTEM='''Ты составляешь практические семейные рецепты на русском. Используй профиль как требования, а историю как защиту от повторов. Не назначай дни недели и даты готовки/еды. Три основных блюда В СУММЕ примерно на три дня: 12 взрослых и 6 небольших детских основных порций (пример расчёта на две взрослые порции и одну детскую за приём пищи). Каждое основное блюдо: 4 взрослых + 2 детских порции. Не каждое блюдо на 3 дня всей семье! Дай ещё по одной новой идее завтрака владельцу и ребёнку, каждый рецепт на 1 порцию; завтраки не входят в запас основных блюд. Не копируй надоевшие блюда. Без дорогих редких продуктов. Все гарниры и соусы входят в рецепт и список ингредиентов. Детям не назначай похудение, не обещай лечебный эффект или точную калорийность. У ребёнка аппетит меняется, порции ориентировочные, не заставлять доедать. Взрослому нужны умеренные порции, овощи, полноценный белок.
 Для каждого ингредиента дай каноническое название, единицу г/мл/шт., числовое количество; вода НЕ в ингредиентах, отдельно water. Без «по вкусу» в ингредиентах: соль/масло также взвешены, взрослые могут досолить свою тарелку отдельно. Овощи — масса очищенного продукта, крупы — сухие, мясо/рыба — сырые подготовленные. В шагах используй ВСЕ ингредиенты, согласуй их количества, ничего не добавляй сверх списка (кроме питьевой воды из water). Указывай точный объём воды, посуду/размер формы, нарезку, огонь/температуру, время, признаки готовности, что делать если не готово. 6-9 подробных шагов для основных, 3-6 для завтраков. Не сокращай содержание ради краткости: текст каждого шага 90-550 знаков. В steps каждый элемент — одна стадия без номера в начале.
-Хранение: убрать скоропортящееся в холодильник <=4 °C не позднее 2 часов после готовки, небольшими неглубокими порциями. Не обещай универсальные 3 дня для любой еды: рис/рыба/детские порции требуют подходящих ограничений и свежего приготовления по необходимости, без календарных назначений. Нет места в морозилке — не опирайся на заморозку. Разогрев только нужной порции, до 74 °C внутри для готовой еды, детскую затем остудить. Птица/фарш птицы и смеси-запеканки с яйцами полностью готовые, 74 °C внутри; цвет не доказательство. Исключи сырые яйца, целые орехи, круглые твёрдые куски для ребёнка, рыбу тщательно проверить на кости. Детская текстура мягкая, виноград/черри вдоль на четвертинки. Не исключай без причины переносимые аллергены. Не включай грибы в детскую порцию. Инструкции по отделению детской доли должны быть выполнимы.
+Хранение: убрать скоропортящееся в холодильник <=4 °C не позднее 2 часов после готовки, небольшими неглубокими порциями. Не обещай универсальные 3 дня для любой еды: рис/рыба/детские порции требуют подходящих ограничений и свежего приготовления по необходимости, без календарных назначений. В демонстрационном сценарии обойдись без заморозки. Разогрев только нужной порции, до 74 °C внутри для готовой еды, детскую затем остудить. Птица/фарш птицы и смеси-запеканки с яйцами полностью готовые, 74 °C внутри; цвет не доказательство. Исключи сырые яйца, целые орехи, круглые твёрдые куски для ребёнка, рыбу тщательно проверить на кости. Детская текстура мягкая, виноград/черри вдоль на четвертинки. Не исключай без причины переносимые аллергены. Не включай грибы в детскую порцию. Инструкции по отделению детской доли должны быть выполнимы.
 Сырую птицу не мыть: промокнуть бумажным полотенцем. Никаких утверждений «нет риска подавиться». Крупы только сухие в ingredients; варку всей крупы описать в шагах, воду включить в water. Не назначать число котлет ребёнку, противоречащее общему весу порции: сначала взвесить нужную долю готового блюда, потом измельчить. Удобный разогрев на работе: микроволновка, мл добавляемой воды, мощность, начальное время и интервалы до проверки 74 °C. Верни ровно JSON по схеме. summary не содержит календаря. Поле portion_note описывает выход, примерный размер порций и на сколько семейных приёмов хватит. yield_g — оценка готового выхода. Источники технической безопасности: USDA leftovers food safety и NHS food for young children.'''
 def obj(props):return {'type':'object','properties':props,'required':list(props),'additionalProperties':False}
 S={'type':'string','minLength':1}
 N={'type':'number'}
 ING=obj({'name':S,'amount':{'type':'number','exclusiveMinimum':0,'maximum':10000},'unit':{'type':'string','enum':['г','мл','шт.']}})
-RECIPE=obj({'title':S,'contains_fish':{'type':'boolean'},'kind':{'type':'string','enum':['main','main_alternative','breakfast_maxim','breakfast_kira']},'adult_portions':{'type':'integer'},'child_portions':{'type':'integer'},'yield_g':N,'adult_portion_g':N,'child_portion_g':N,'portion_note':S,'time':S,'equipment':S,'ingredients':{'type':'array','items':ING},'water':S,'steps':{'type':'array','items':S},'child_notes':S,'storage':S,'reheat':S})
+RECIPE=obj({'title':S,'contains_fish':{'type':'boolean'},'kind':{'type':'string','enum':['main','main_alternative','breakfast_adult','breakfast_child']},'adult_portions':{'type':'integer'},'child_portions':{'type':'integer'},'yield_g':N,'adult_portion_g':N,'child_portion_g':N,'portion_note':S,'time':S,'equipment':S,'ingredients':{'type':'array','items':ING},'water':S,'steps':{'type':'array','items':S},'child_notes':S,'storage':S,'reheat':S})
 SYSTEM += '''
-Особенно важно: порции арифметически согласованы. adult_portion_g и child_portion_g — примерная масса готовой порции, yield_g равен adult_portions*adult_portion_g + child_portions*child_portion_g. Для основных взрослым 350-550 г, ребёнку ориентировочно 130-200 г. Если расчёт выхода из сырых продуктов не сходится — изменить ингредиенты, не писать выдуманный выход. Не использовать «гречка + курица/мясо» под видом новизны; не повторять запечённые фаршированные овощи из прошлой подборки. Хочется разных блюд и способов приготовления. Все яйца полностью готовые. Не использовать цвет мяса/прозрачный сок как доказательство готовности ни для взрослого ни для ребёнка: термометр и конкретная температура. Не писать «рыба проверена», «прошло приготовление» — еду ещё никто не готовил, это инструкции. В общие блюда не добавлять чёрный перец/острый перец; взрослые могут добавить у себя, но это не обязательный ингредиент. Соль в детском завтраке не добавлять. В общей заготовке не более 3 г добавленной соли, отдельно учитывать солёность сыра/консервов. Не писать завтрак в тостере, если готовится на сковороде. Никаких неучтённых запасных сухарей/масла и двоякой суммы: все граммы использованы ровно один раз. Закупка вычисляется программой из ingredients. При объединении продуктов используй одинаковое каноническое имя (например «помидоры» во всех рецептах), без варианта единственного числа. Основной запас должен реально покрывать около 3 дней; выбирай подходящие для хранения блюда. Свежие дополнения можно собрать перед едой. Никогда не предлагай хранить остатки из тарелки ребёнка. Не обещай точность питания/калорий.'''
+Особенно важно: порции арифметически согласованы. adult_portion_g и child_portion_g — примерная масса готовой порции, yield_g равен adult_portions*adult_portion_g + child_portions*child_portion_g. Для основных взрослым 350-550 г, ребёнку ориентировочно 130-200 г. Если расчёт выхода из сырых продуктов не сходится — изменить ингредиенты, не писать выдуманный выход. В учебном примере чередуй блюда и способы приготовления. Все яйца полностью готовые. Не использовать цвет мяса/прозрачный сок как доказательство готовности ни для взрослого ни для ребёнка: термометр и конкретная температура. Не писать «рыба проверена», «прошло приготовление» — еду ещё никто не готовил, это инструкции. В учебном примере острые специи указывай отдельно; взрослые могут добавить у себя, но это не обязательный ингредиент. Соль в детском завтраке не добавлять. В общей заготовке не более 3 г добавленной соли, отдельно учитывать солёность сыра/консервов. Не писать завтрак в тостере, если готовится на сковороде. Никаких неучтённых запасных сухарей/масла и двоякой суммы: все граммы использованы ровно один раз. Закупка вычисляется программой из ingredients. При объединении продуктов используй одинаковое каноническое имя (например «помидоры» во всех рецептах), без варианта единственного числа. Основной запас должен реально покрывать около 3 дней; выбирай подходящие для хранения блюда. Свежие дополнения можно собрать перед едой. Никогда не предлагай хранить остатки из тарелки ребёнка. Не обещай точность питания/калорий.'''
 SYSTEM += '''
-Рыбу семья ест редко: она НЕ обязательна в каждой подборке. Не более одного рыбного main. Если есть рыбное main, добавь ровно один дополнительный рецепт kind=main_alternative БЕЗ рыбы и морепродуктов, с теми же 4 взрослыми + 2 детскими порциями и собственными подробными шагами/ингредиентами/гарниром. Это замена рыбного блюда, не четвёртая обязательная заготовка. Итого 5 рецептов без рыбы или 6 с рыбой и заменой. contains_fish=true для любого блюда с рыбой/морепродуктами, включая бульоны и соусы с рыбой. Завтраки без рыбы. Не добавляй альтернативу, если рыбного блюда нет. В summary объясни выбор только одного из пары. По возможности используй общие овощи/гарнир для удобной закупки, но замена должна быть полноценным другим блюдом. Не смешивай два варианта в одном рецепте.'''
+Вымышленный пример для демонстрации. Взрослый Роман предпочитает гречку, ребёнок Лада любит грушу. Рыба необязательна. Не более одного рыбного main. Если есть рыбное main, добавь ровно один дополнительный рецепт kind=main_alternative БЕЗ рыбы и морепродуктов, с теми же 4 взрослыми + 2 детскими порциями и собственными подробными шагами/ингредиентами/гарниром. Это замена рыбного блюда, не четвёртая обязательная заготовка. Итого 5 рецептов без рыбы или 6 с рыбой и заменой. contains_fish=true для любого блюда с рыбой/морепродуктами, включая бульоны и соусы с рыбой. Завтраки без рыбы. Не добавляй альтернативу, если рыбного блюда нет. В summary объясни выбор только одного из пары. По возможности используй общие овощи/гарнир для удобной закупки, но замена должна быть полноценным другим блюдом. Не смешивай два варианта в одном рецепте.'''
 FISH=re.compile(r'рыб|треск|минта|лосос|сёмг|семг|форел|судак|хек|тун(?:ец|ц)|скумбр|сельд(?!ер)|сел[её]д|палтус|камбал|горбуш|кижуч|нерк|пикш|сардин|анчоус|сибас|дорад|тилап|пангаси|щук|окун|кревет|кальмар|мидии|мидий|морепродукт|краб|гребеш',re.I)
 def has_fish(recipe):
     return recipe.get('contains_fish') is True or any(FISH.search(i['name']) for i in recipe['ingredients'])
@@ -27,7 +27,7 @@ def choice_pair(recipes):
     alternatives=[r for r in recipes if r['kind']=='main_alternative']
     return (fish[0],alternatives[0]) if len(fish)==len(alternatives)==1 else (None,None)
 def base_kind(recipe):return 'main' if recipe['kind']=='main_alternative' else recipe['kind']
-SYSTEM += ' Разнообразие оценивай по сути, а не названию: замена фрукта в том же завтраке, нового соуса или слова «рулет» вместо запечённой птицы не создаёт нового меню. Используй recent_main_dishes_and_ingredients, меняй гарниры, набор овощей и способы приготовления; не повторяй сочетание картофеля с кабачками из прошлой подборки.'
+SYSTEM += ' Разнообразие оценивай по сути, а не названию: замена фрукта в том же завтраке, нового соуса или слова «рулет» вместо запечённой птицы не создаёт нового меню. Используй recent_main_dishes_and_ingredients, меняй гарниры, набор овощей и способы приготовления; не повторяй одинаковые сочетания овощей.'
 SCHEMA=obj({'title':S,'summary':S,'recipes':{'type':'array','items':RECIPE,'minItems':5,'maxItems':6}})
 REVIEW=obj({'ok':{'type':'boolean'},'issues':{'type':'array','items':S}})
 REVIEW_POLICY='''Отмечай только существенные ошибки, которые мешают приготовить блюдо или нарушают требования безопасности/порций. Не включай рекомендации и уже согласованные формулировки в issues. Выход и порции прямо обозначены как примерные; отсутствие численного допуска (например ±10%) НЕ является ошибкой, такой допуск не измерялся и его нельзя требовать или выдумывать. Проверяй очевидно невозможный выход по составу, но не требуй лабораторной точности усушки. Если существенных ошибок нет, верни ok=true и issues=[].'''
@@ -106,7 +106,7 @@ def normalise(data):
         steps=r.get('steps',[])
         if len(steps)>3 and 0<len(steps[-1])<60 and len(steps[-2])+2+len(steps[-1])<=1000:
             r['steps']=steps[:-2]+[steps[-2]+'\n\n'+steps[-1]]
-        if r.get('kind')=='breakfast_maxim' and not r.get('child_notes','').strip():
+        if r.get('kind')=='breakfast_adult' and not r.get('child_notes','').strip():
             r['child_notes']='Завтрак рассчитан на взрослую порцию владельца; детская порция в этом рецепте не предусмотрена.'
         a,c=r['adult_portions'],r['child_portions']
         if a:
@@ -129,7 +129,7 @@ def validate(data):
     if not isinstance(data,dict) or not isinstance(data.get('recipes'),list) or len(data['recipes']) not in (5,6):raise ValueError('Expected 3 main and 2 breakfast recipes')
     if DAY.search(json.dumps(data,ensure_ascii=False)):raise ValueError('Cooking calendar is forbidden')
     kinds=[r['kind'] for r in data['recipes']]
-    expected=['main']*3+['breakfast_maxim','breakfast_kira']
+    expected=['main']*3+['breakfast_adult','breakfast_child']
     if sorted(kinds) not in (sorted(expected),sorted(expected+['main_alternative'])):raise ValueError('Recipe types')
     fish=[r for r in data['recipes'] if r['kind']=='main' and has_fish(r)]
     alternatives=[r for r in data['recipes'] if r['kind']=='main_alternative']
@@ -140,9 +140,9 @@ def validate(data):
         title=r['title'].casefold().strip()
         if title in titles:raise ValueError('Duplicate recipe')
         titles.add(title)
-        expect={'main':(4,2),'breakfast_maxim':(1,0),'breakfast_kira':(0,1)}[base_kind(r)]
+        expect={'main':(4,2),'breakfast_adult':(1,0),'breakfast_child':(0,1)}[base_kind(r)]
         if (r['adult_portions'],r['child_portions'])!=expect:raise ValueError('Portion count')
-        lower,upper={'main':(1400,4000),'breakfast_maxim':(150,800),'breakfast_kira':(80,500)}[base_kind(r)]
+        lower,upper={'main':(1400,4000),'breakfast_adult':(150,800),'breakfast_child':(80,500)}[base_kind(r)]
         if not lower<=r['yield_g']<=upper:raise ValueError('Yield outside bounds')
         calculated=r['adult_portions']*r['adult_portion_g']+r['child_portions']*r['child_portion_g']
         if abs(calculated-r['yield_g'])>5:raise ValueError('Portion mass arithmetic')
@@ -156,7 +156,7 @@ def validate(data):
             name=i['name'].strip().casefold()
             if name in seen or not name or any(s in name for s in ['баклажан','брокколи']):raise ValueError('Ingredient restriction')
             seen.add(name)
-            if re.fullmatch(r'соль(?:\s+.*)?',name) and (r['kind']=='breakfast_kira' or i['amount']>3):raise ValueError('Salt requirement')
+            if re.fullmatch(r'соль(?:\s+.*)?',name) and (r['kind']=='breakfast_child' or i['amount']>3):raise ValueError('Salt requirement')
             if type(i['amount']) not in (int,float) or not 0<i['amount']<=10000 or i['unit'] not in ('г','мл','шт.'):raise ValueError('Ingredient quantity')
     return data
 
@@ -191,7 +191,7 @@ def shopping_choices(recipes):
 def menu_text(data):
     fish,alt=choice_pair(data['recipes'])
     main='\n'.join('• '+r['title']+(' / '+alt['title']+' — ОДНО НА ВЫБОР' if r is fish else '') for r in data['recipes'] if r['kind']=='main')
-    breakfast='\n'.join(('владельцу: ' if r['kind']=='breakfast_maxim' else 'ребёнку: ')+r['title'] for r in data['recipes'] if r['kind'].startswith('breakfast_'))
+    breakfast='\n'.join(('владельцу: ' if r['kind']=='breakfast_adult' else 'ребёнку: ')+r['title'] for r in data['recipes'] if r['kind'].startswith('breakfast_'))
     return ('Три основных блюда в сумме примерно на три дня обедов и ужинов. Готовьте в удобное время.\n\n'+main
         +'\n\nЗавтраки — идеи на одну порцию:\n'+breakfast+'\n\n'+data['summary']
         +'\n\nРецепты составлены ИИ и прошли автоматические проверки. Выход готовой еды ориентировочный.')
@@ -204,11 +204,11 @@ def validate_generation(data,fish_allowed):
     validate(data)
     mains=[r for r in data['recipes'] if r['kind']=='main']
     if not fish_allowed and any(has_fish(r) for r in mains):raise ValueError('Fish frequency: use fish-free mains this time')
-    for stem in ('картоф','кабач'):
-        if sum(any(stem in i['name'].casefold() for i in r['ingredients']) for r in mains)>1:raise ValueError('Vegetable repetition: potato and zucchini each in at most one main')
+    for stem in ('пастернак','тыкв'):
+        if sum(any(stem in i['name'].casefold() for i in r['ingredients']) for r in mains)>1:raise ValueError('Vegetable repetition: parsnip and pumpkin each in at most one main')
     return data
 
-VALIDATION_REASONS.update({'Fish frequency: use fish-free mains this time','Vegetable repetition: potato and zucchini each in at most one main'})
+VALIDATION_REASONS.update({'Fish frequency: use fish-free mains this time','Vegetable repetition: parsnip and pumpkin each in at most one main'})
 
 def validated_draft(data,prompt,jobid,fish_allowed=True):
     # Preserve even a rejected draft; repair content errors once, never network/billing errors.
@@ -220,7 +220,7 @@ def validated_draft(data,prompt,jobid,fish_allowed=True):
         reason=str(e)
     atomic(ROOT/'state'/('validation-'+jobid+'.json'),{'reason':reason,'repair_attempts':1})
     repair_prompt=(prompt+'\nЧерновик отклонён проверкой: '+reason+
-        '. Верни ПОЛНЫЙ исправленный комплект: ровно 3 main, 1 breakfast_maxim, 1 breakfast_kira; если есть рыба, ещё 1 main_alternative без рыбы. Не возвращай только изменённые блюда. Сохрани корректные блюда только если они соответствуют профилю и разнообразию относительно прошлых подборок; повторяющиеся сочетания замени. Дополни недостающие блюда. Все требования к подробности, порциям и безопасности остаются. Черновик: '+json.dumps(data,ensure_ascii=False))
+        '. Верни ПОЛНЫЙ исправленный комплект: ровно 3 main, 1 breakfast_adult, 1 breakfast_child; если есть рыба, ещё 1 main_alternative без рыбы. Не возвращай только изменённые блюда. Сохрани корректные блюда только если они соответствуют профилю и разнообразию относительно прошлых подборок; повторяющиеся сочетания замени. Дополни недостающие блюда. Все требования к подробности, порциям и безопасности остаются. Черновик: '+json.dumps(data,ensure_ascii=False))
     repaired,usage=request(SYSTEM,repair_prompt,SCHEMA)
     atomic(ROOT/'state'/('repair-structure-'+jobid+'.json'),repaired)
     return validate_generation(normalise(repaired),fish_allowed),usage
@@ -245,7 +245,7 @@ def generate(jobpath):
     current=json.loads((content/'current.json').read_text(encoding='utf8'));recent.extend(r['title'] for r in current['recipes'])
     food_context=recent_food_context(history)
     fish_allowed=not any(item['had_fish'] for item in food_context)
-    prompt=json.dumps({'profile':profile,'recent_main_dishes_and_ingredients':food_context,'fish_allowed_this_pack':fish_allowed,'variety_rule':'Три разных основных блюда, гарниры и овощные сочетания. Не повторять картофель с кабачками из прошлой подборки. Рыба запрещена при fish_allowed_this_pack=false. Не больше одного основного блюда с картофелем, не больше одного с кабачком. Никакой выпечки.','recent_titles_avoid_exact_repeats':recent,'task':'Новый комплект без календаря: 3 основных блюда на три дня в сумме + завтрак владельцу + завтрак ребёнку.'},ensure_ascii=False)
+    prompt=json.dumps({'profile':profile,'recent_main_dishes_and_ingredients':food_context,'fish_allowed_this_pack':fish_allowed,'variety_rule':'Три разных основных блюда, гарниры и овощные сочетания. Не повторять одинаковые сочетания овощей. Рыба запрещена при fish_allowed_this_pack=false. Не больше одного основного блюда с пастернаком, не больше одного с тыквой. Никакой выпечки.','recent_titles_avoid_exact_repeats':recent,'task':'Новый комплект без календаря: 3 основных блюда на три дня в сумме + завтрак владельцу + завтрак ребёнку.'},ensure_ascii=False)
     if job.get('draft_path'):
         draft=(ROOT/'state'/job['draft_path']).resolve()
         if draft.parent != (ROOT/'state').resolve():raise ValueError('Invalid draft path')
